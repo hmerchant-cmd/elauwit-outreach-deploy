@@ -1,0 +1,198 @@
+ELAUWIT CONNECTION - BDR OUTREACH MESSAGING LIBRARY
+Plain-text master copy. Purpose: context/direction for any AI or writer producing Elauwit outbound messaging (voicemail, email, LinkedIn, call scripts).
+Company: Elauwit Connection, Inc. (Nasdaq: ELWT). Connectivity MSP for residential communities (multifamily, student housing, senior living, BTR, 100+ units). We design, build, and support managed internet and WiFi.
+
+====================================================================
+SECTION 1: NON-NEGOTIABLE COPY RULES (apply to every output)
+====================================================================
+- Spell out "Network-as-a-Service (NaaS)" on first use in every document or email. Acronym only after that.
+- Residents, never tenants. Communities, never buildings or complexes. Clients (property owners), not customers.
+- MSP, never ISP, when referring to Elauwit.
+- "Design, build, support" is the phrase. Never "design, build, operate."
+- "One of the only publicly traded" connectivity MSPs: always softened phrasing in anything external. Never an unqualified "only" claim.
+- Seamless roaming ("log in once, follows you everywhere") is a Managed Services characteristic ONLY. Never claim it for NaaS. Safe claims for both models: property-wide coverage, QR code onboarding, no installer scheduling, no waiting for a router.
+- "20+ years" and "exclusively residential" must never appear in the same sentence.
+- No negative support claims. Say "a human answers in under 30 seconds." Do not say "no phone trees," "no chatbots," "no tickets aging in a queue."
+- No em dashes anywhere. Hyphens and colons only.
+- Numbers beat adjectives. Short declarative sentences. No throat-clearing openers ("In today's world," "Hope this finds you well," "As you know").
+- Never fabricate figures. Use only the approved numbers in Section 2.
+
+====================================================================
+SECTION 2: APPROVED NUMBERS
+====================================================================
+Canonical NOI model: monthly NOI = (resident fee x units x occupancy) - (Elauwit rate x ALL units). Owner pays Elauwit on all units; profits only on occupied units. Defaults: $70/unit resident fee, 95% occupancy, 5.5 cap rate.
+
+- NaaS new NOI: about $330 per unit per year. Zero capex to the owner. $39/unit rate, 120-month term. 250 units = about $82,500/yr.
+- Managed Services new NOI: about $594 per unit per year. $17/unit rate, 60-month term, about $1,000/unit build funded by owner. 250 units = about $148,500/yr.
+- Asset value at a 5.5 cap per 250 units: NaaS about $1.5M, Managed Services about $2.7M. Never quote a blended "$2M per 250 units."
+- Support: a human answers residents in under 30 seconds.
+- Scale: 37,000+ units across 25+ states. Nasdaq: ELWT since November 2025.
+- Resident turnover cost: roughly $4,000 per move-out, per Zego's annual property management industry report. Always attribute to Zego; industry benchmark, not an Elauwit result.
+- Build timelines: typical build 3 to 6 months. GoldOller reference: live at a 450-unit community 120 days after kickoff.
+
+====================================================================
+SECTION 3: APPROVED SOCIAL PROOF (outreach-safe)
+====================================================================
+- GoldOller: 450-unit Woodbridge Apartments, Fort Wayne IN. Live 120 days after kickoff. Published case study.
+- Hanover Company: Preston Hollow case study. Named quotes from Director of Operations and Manager of IT.
+- Thompson Thrift: 4,500+ units across 15+ communities. VP Resident Experience quoted on elauwit.com.
+- Campus Advantage: The Spoke, Davis CA. COO quoted. Student Housing Business Innovator Award.
+Do not use other client names in outreach without confirmation of a public reference.
+
+====================================================================
+SECTION 4: PERSONA SCRIPTS
+====================================================================
+
+--- PERSONA: CEO / OWNER / PRINCIPAL ---
+Lead with: asset value + portfolio-scale social proof.
+
+VOICEMAIL (~25 sec):
+Hi [Name], John Talifer with Elauwit Connection. We turn resident internet into an owned asset for portfolios like yours. On a 250-unit community, our owner-funded model adds about $594 per unit a year in NOI. At a 5.5 cap, that is roughly $2.7 million in asset value on one property. GoldOller and Thompson Thrift already run this. Worth 15 minutes? I am at [phone].
+
+EMAIL:
+Subject: $2.7M in asset value, one community
+[Name], most owners treat connectivity as a utility. The best treat it as an asset.
+Elauwit is a publicly traded connectivity MSP (Nasdaq: ELWT). We design, build, and support networks for residential communities.
+On 250 units, our Managed Services model adds about $594 per unit per year in NOI. At a 5.5 cap, that is roughly $2.7 million in value on a single asset.
+GoldOller and Thompson Thrift run it across their portfolios.
+Worth a 15-minute look at one property?
+CTA: Reply "send it" and I will run your unit count.
+
+--- PERSONA: CFO / FINANCE LEAD ---
+Lead with: NOI math, zero capex, predictable opex.
+
+VOICEMAIL (~28 sec):
+Hi [Name], John Talifer at Elauwit Connection. Two ways to book new NOI on connectivity. Network-as-a-Service: zero capex, about $330 per unit a year, roughly $1.5 million in asset value per 250 units at a 5.5 cap. Or owner-funded at about $594 per unit. One predictable line item, no surprises. Can I send a one-page model? [phone].
+
+EMAIL:
+Subject: New NOI, zero capex
+[Name], the finance case is simple.
+Network-as-a-Service (NaaS) is zero upfront capital and adds about $330 per unit per year in NOI: roughly $1.5 million of asset value per 250 units at a 5.5 cap.
+Prefer to own the network? Managed Services runs about $594 per unit per year, roughly $2.7 million per 250 units, on about $1,000 per unit of build.
+One predictable line item either way. And we are publicly traded (Nasdaq: ELWT), so the accountability is on the record.
+Can I send a one-page model on one property?
+CTA: Reply with a unit count and I will send the numbers.
+
+--- PERSONA: DIRECTOR OF ANCILLARY REVENUE ---
+Lead with: per-unit numbers, margin on connectivity.
+
+VOICEMAIL (~25 sec):
+Hi [Name], John Talifer, Elauwit Connection. Connectivity is your cleanest ancillary line. We source bandwidth at wholesale, you set the resident fee above it and keep the spread. That is about $330 to $594 per unit per year in NOI depending on model. Portfolio-wide, that compounds fast. Can I map it to your unit count? [phone].
+
+EMAIL:
+Subject: $330 to $594 per unit, per year
+[Name], connectivity is the ancillary line most portfolios underprice.
+Elauwit sources bandwidth at wholesale rates. You set the resident technology fee above cost and keep the difference.
+Net new NOI runs about $330 per unit per year with Network-as-a-Service (NaaS, zero capex) and about $594 per unit with owner-funded Managed Services.
+One standard across every community. One operator accountable for it. GoldOller books this today.
+Want me to run it against your door count?
+CTA: Send me your total units and I will return the per-unit and portfolio numbers.
+
+--- PERSONA: VP / DIRECTOR OF OPERATIONS, ASSET MANAGEMENT ---
+Lead with: retention, support off staff, one accountable vendor.
+
+VOICEMAIL (~27 sec):
+Hi [Name], John Talifer at Elauwit Connection. When resident internet breaks, it lands on your team and your reviews. We take it off their plate. One accountable partner, design through support, and a human answers residents in under 30 seconds. Industry research puts resident turnover at close to $4,000 per move-out, so retention pays. Hanover and Thompson Thrift trust us with it. Fifteen minutes? [phone].
+
+EMAIL:
+Subject: Your team should not run the WiFi help desk
+[Name], connectivity complaints become your staff's problem and your community's reviews.
+Elauwit is one accountable partner from design and build through support. A human answers residents in under 30 seconds, so your team gets its day back.
+Reliable connectivity supports renewals. Replacing a resident costs roughly $4,000 per move-out, based on an annual industry report published by Zego (property management software).
+Hanover's operations team and Thompson Thrift already run this across communities.
+Worth 15 minutes to see how it maps to your portfolio?
+CTA: Reply and I will send Hanover's one-page result.
+
+--- PERSONA: PROPERTY / REGIONAL MANAGER, IT LEAD ---
+Lead with: support in under 30 seconds, one network for everything.
+
+VOICEMAIL (~24 sec):
+Hi [Name], John Talifer with Elauwit Connection. One managed network for residents, staff, and smart-building systems, all on us. A real person answers support in under 30 seconds, so your office stops fielding WiFi tickets. We design, build, and support the whole thing. Can I show you how it runs? [phone].
+
+EMAIL:
+Subject: One network, humans answer in 30 seconds
+[Name], you should not be triaging resident WiFi.
+Elauwit runs one managed network covering residents, staff operations, and smart-building systems like access control and cameras.
+We design, build, and support all of it. A real person answers support in under 30 seconds.
+Your team stops chasing a vendor and gets time back.
+Can I walk you through how it runs at a community your size?
+CTA: Reply "show me" and I will set 15 minutes.
+
+====================================================================
+SECTION 5: ANGLE SCRIPTS
+====================================================================
+
+--- ANGLE: THE COST OF CHEAP ---
+Works for: CEO, CFO, Ops. Good mid-sequence touch.
+
+VOICEMAIL (~28 sec):
+Hi [Name], John Talifer, Elauwit Connection. Quick thought: the cheapest connectivity bid is usually the most expensive decision on your P&L. A community network is a 5 to 10 year promise, and providers that win on price have been getting sold or exiting mid-contract. GigaMonster and DISH Fiber both did. We are publicly traded, so our books are on the record. Worth comparing? [phone].
+
+EMAIL:
+Subject: The cheapest bid, the most expensive decision
+[Name], connectivity looks like a purchase but behaves like a 5 to 10 year partnership.
+The lowest bid usually wins by stripping out what funds support, spare hardware, and refreshes. Then the provider gets sold or exits mid-contract.
+GigaMonster filed Chapter 11 in 2023 and its assets went to auction. DISH sold DISH Fiber in 2025, and 25,000+ units woke up with a provider they never chose.
+Elauwit is one of the only publicly traded connectivity MSPs in this space (Nasdaq: ELWT). Our accountability is on the record.
+Want the 10-question checklist to hold every bidder to the same standard?
+CTA: Reply "checklist" and I will send it.
+
+--- ANGLE: NEW CONSTRUCTION ---
+Works for: development leads, owners with active pipelines.
+
+VOICEMAIL (~24 sec):
+Hi [Name], John Talifer at Elauwit Connection. For your [project name] delivery, we get connectivity ready day one without adding anything to your GC's plate. One accountable partner, activation aligned to your certificate-of-occupancy date. Thompson Thrift runs this across 15-plus new builds. Can I send a one-page scope? [phone].
+
+EMAIL:
+Subject: Connectivity live at CO, not after
+[Name], residents judge a new community in week one. Internet that is live at move-in is table stakes.
+Elauwit designs, builds, and supports the network alongside your construction schedule. One accountable partner, activation timed to your certificate of occupancy, nothing added to your GC's plate.
+Thompson Thrift runs this model across 15+ new communities.
+Can I send a one-page scope for [project name]?
+CTA: Send the address and unit count and I will start a soft quote.
+
+--- ANGLE: CONVERSION / RETROFIT ---
+Works for: owners of existing assets, value-add plays.
+
+VOICEMAIL (~26 sec):
+Hi [Name], John Talifer, Elauwit Connection. Your existing communities can generate new NOI without a big construction project. With Network-as-a-Service, we fund and build the network: zero upfront cost to you, about $330 per unit a year in new NOI. GoldOller went live at a 450-unit community 120 days after kickoff. Want a number for one of yours? [phone].
+
+EMAIL:
+Subject: Day-one connectivity, zero upfront capital
+[Name], your existing assets can pick up new NOI without a capital project.
+With Network-as-a-Service (NaaS), Elauwit funds and builds the network. Zero upfront cost, about $330 per unit per year in new NOI, and we handle design, build, and support end to end.
+Builds typically run 3 to 6 months. GoldOller went live at a 450-unit community 120 days after kickoff.
+Want a scope for [community name]?
+CTA: Send the address and unit count and I will start a soft quote.
+
+====================================================================
+SECTION 6: OBJECTION HANDLING ONE-LINERS
+====================================================================
+
+"We already have a preferred managed WiFi provider."
+-> Totally fair. Most owners we work with did too, until they compared what the incumbent actually funds. Can I send a 10-question checklist to hold both to the same standard? No meeting required.
+
+"We are not looking to switch."
+-> Not asking you to. I am asking for 15 minutes to model what your connectivity could add to NOI. If the number is not worth it, we both move on.
+
+"Just send me information."
+-> Happy to. So I send the right one page: are you more focused on zero-capex NOI or owning the network asset? That decides which model I run.
+
+"Internet is not our priority right now."
+-> Understood. Quick frame: industry research puts resident turnover at close to $4,000 per move-out, so WiFi complaints are a retention cost, not an IT line. Worth 15 minutes when timing is better?
+
+"How is this different from the cable company?"
+-> Cable owns the wiring and locks you in. With Elauwit you or we own the network, you control the resident experience, and a human answers support in under 30 seconds.
+
+"Remove me from your list."
+-> Done, and I appreciate you telling me directly. If connectivity NOI ever gets on your agenda, I am one email away. (Then suppress the contact in HubSpot.)
+
+====================================================================
+SECTION 7: SUGGESTED SEQUENCE STRUCTURE
+====================================================================
+Day 1: persona email + call attempt (persona voicemail if no answer)
+Day 3: persona voicemail
+Day 5: Cost of Cheap email
+Day 8: social proof email (GoldOller or Hanover one-pager)
+Day 11: short breakup email (two lines max, restate one number, leave the door open)
+Subject line and first line do 80 percent of the work. One CTA per message. Never stack asks.

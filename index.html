@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elauwit Outreach Script Library</title>
+<style>
+  :root {
+    --navy: #003661;
+    --navy-deep: #002444;
+    --orange: #FF4000;
+    --teal: #32AEC4;
+    --teal-soft: #E7F5F8;
+    --paper: #F7F9FA;
+    --ink: #1A2733;
+    --ink-soft: #5A6B7A;
+    --line: #DDE5EA;
+    --white: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 36px 40px 0;
+  }
+  .header .eyebrow {
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+  .header p {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    max-width: 640px;
+    margin-bottom: 26px;
+  }
+  /* Top-level tabs */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.65);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 18px;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.15s ease;
+  }
+  .tab:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+  .tab.active {
+    background: var(--paper);
+    color: var(--navy);
+  }
+  .tab .count {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 10px;
+    padding: 1px 7px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tab.active .count { background: var(--orange); }
+
+  .content { padding: 32px 40px 60px; max-width: 1100px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade 0.25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Persona sub-tabs */
+  .subtabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .subtab {
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .subtab:hover { border-color: var(--teal); color: var(--navy); }
+  .subtab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .subpanel { display: none; }
+  .subpanel.active { display: block; animation: fade 0.25s ease; }
+
+  .persona-head { margin-bottom: 22px; }
+  .persona-head h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.3px;
+  }
+  .persona-head .angle {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 900px) { .grid.two { grid-template-columns: 1fr 1fr; } }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .card-head .label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .badge {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .vm .badge { background: #FFF0EB; }
+  .vm .label { color: var(--orange); }
+  .em .badge { background: var(--teal-soft); }
+  .em .label { color: #1E8AA0; }
+  .card-head .meta { font-size: 12px; color: var(--ink-soft); font-weight: 600; }
+  .copy-btn {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .copy-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .copy-btn.copied { background: var(--teal); border-color: var(--teal); color: var(--white); }
+
+  .card-body { padding: 20px; }
+  .subject {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--teal-soft);
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+  }
+  .subject span { color: #1E8AA0; font-weight: 800; text-transform: uppercase; font-size: 10px; letter-spacing: 1px; margin-right: 8px; }
+  .script { font-size: 14.5px; line-height: 1.65; color: var(--ink); white-space: pre-wrap; }
+  .script .var { color: var(--orange); font-weight: 700; }
+  .cta-line {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .cta-line b { color: var(--navy); }
+
+  /* Objections */
+  .obj-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--orange);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .obj-card .they-say {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .obj-card .you-say { font-size: 14px; color: var(--ink); line-height: 1.6; }
+  .obj-card .you-say::before { content: "→ "; color: var(--teal); font-weight: 800; }
+
+  /* Numbers tab */
+  .num-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .num-card {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  .num-card.alt { background: var(--white); color: var(--ink); border: 1px solid var(--line); }
+  .num-card .big { font-size: 32px; font-weight: 800; letter-spacing: -1px; }
+  .num-card.alt .big { color: var(--navy); }
+  .num-card .big em { font-style: normal; color: var(--teal); }
+  .num-card.alt .big em { color: var(--orange); }
+  .num-card .sub { font-size: 12.5px; margin-top: 6px; opacity: 0.85; line-height: 1.45; }
+
+  .rule-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 800px) { .rule-list { grid-template-columns: 1fr 1fr; } }
+  .rule {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13.5px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .rule .dot { min-width: 8px; height: 8px; border-radius: 50%; background: var(--teal); margin-top: 6px; }
+  .rule.stop .dot { background: var(--orange); }
+  .rule b { color: var(--navy); }
+
+  h3.section {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 34px 0 16px;
+  }
+  h3.section:first-child { margin-top: 0; }
+
+  .proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .proof {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .proof .name { font-weight: 800; color: var(--navy); font-size: 15px; }
+  .proof .detail { font-size: 13px; color: var(--ink-soft); margin-top: 6px; line-height: 1.5; }
+  .proof .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-top: 10px;
+  }
+  .tag.ok { background: var(--teal-soft); color: #1E8AA0; }
+
+  .note {
+    background: var(--teal-soft);
+    border-radius: 10px;
+    padding: 16px 20px;
+    font-size: 13.5px;
+    color: var(--navy);
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .note b { color: var(--orange); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Elauwit Connection · BDR Enablement</div>
+  <h1>Outreach Script Library</h1>
+  <p>Voicemail scripts and email templates by persona and angle. Every script is ready to load into HubSpot templates. Merge fields shown in orange.</p>
+  <div class="tabs">
+    <button class="tab active" data-tab="personas">Personas <span class="count">5</span></button>
+    <button class="tab" data-tab="angles">Angles <span class="count">3</span></button>
+    <button class="tab" data-tab="objections">Objection Handling <span class="count">6</span></button>
+    <button class="tab" data-tab="numbers">Numbers &amp; Guardrails</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ============ PERSONAS ============ -->
+<div class="panel active" id="panel-personas">
+
+  <div class="subtabs">
+    <button class="subtab active" data-sub="ceo">CEO / Owner</button>
+    <button class="subtab" data-sub="cfo">CFO / Finance</button>
+    <button class="subtab" data-sub="ancillary">Ancillary Revenue</button>
+    <button class="subtab" data-sub="ops">Ops / Asset Mgmt</button>
+    <button class="subtab" data-sub="pm">Property Mgr / IT</button>
+  </div>
+
+  <!-- CEO -->
+  <div class="subpanel active" id="sub-ceo">
+    <div class="persona-head">
+      <h2>CEO / Owner / Principal</h2>
+      <span class="angle">Lead with: asset value + portfolio-scale social proof</span>
+    </div>
+    <div class="grid two">
+      <div class="card vm">
+        <div class="card-head">
+          <div class="label"><div class="badge">📞</div> Voicemail</div>
+          <div class="meta">~25 sec</div>
+          <button class="copy-btn" onclick="copyCard(this,'vm-ceo')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="script" id="vm-ceo">Hi <span class="var">[Name]</span>, John Talifer with Elauwit Connection. We turn resident internet into an owned asset for portfolios like yours. On a 250-unit community, our owner-funded model adds about $594 per unit a year in NOI. At a 5.5 cap, that is roughly $2.7 million in asset value on one property. GoldOller and Thompson Thrift already run this. Worth 15 minutes? I am at <span class="var">[phone]</span>.</div>
+        </div>
+      </div>
+      <div class="card em">
+        <div class="card-head">
+          <div class="label"><div class="badge">✉️</div> Email</div>
+          <div class="meta">88 words</div>
+          <button class="copy-btn" onclick="copyCard(this,'em-ceo')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="subject"><span>Subject</span>$2.7M in asset value, one community</div>
+          <div class="script" id="em-ceo"><span class="var">[Name]</span>, most owners treat connectivity as a utility. The best treat it as an asset.
+
+Elauwit is a publicly traded connectivity MSP (Nasdaq: ELWT). We design, build, and support networks for residential communities.
+
+On 250 units, our Managed Services model adds about $594 per unit per year in NOI. At a 5.5 cap, that is roughly $2.7 million in value on a single asset.
+
+GoldOller and Thompson Thrift run it across their portfolios.
+
+Worth a 15-minute look at one property?</div>
+          <div class="cta-line"><b>CTA:</b> Reply "send it" and I will run your unit count.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CFO -->
+  <div class="subpanel" id="sub-cfo">
+    <div class="persona-head">
+      <h2>CFO / Finance Lead</h2>
+      <span class="angle">Lead with: NOI math, zero capex, predictable opex</span>
+    </div>
+    <div class="grid two">
+      <div class="card vm">
+        <div class="card-head">
+          <div class="label"><div class="badge">📞</div> Voicemail</div>
+          <div class="meta">~28 sec</div>
+          <button class="copy-btn" onclick="copyCard(this,'vm-cfo')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="script" id="vm-cfo">Hi <span class="var">[Name]</span>, John Talifer at Elauwit Connection. Two ways to book new NOI on connectivity. Network-as-a-Service: zero capex, about $330 per unit a year, roughly $1.5 million in asset value per 250 units at a 5.5 cap. Or owner-funded at about $594 per unit. One predictable line item, no surprises. Can I send a one-page model? <span class="var">[phone]</span>.</div>
+        </div>
+      </div>
+      <div class="card em">
+        <div class="card-head">
+          <div class="label"><div class="badge">✉️</div> Email</div>
+          <div class="meta">90 words</div>
+          <button class="copy-btn" onclick="copyCard(this,'em-cfo')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="subject"><span>Subject</span>New NOI, zero capex</div>
+          <div class="script" id="em-cfo"><span class="var">[Name]</span>, the finance case is simple.
+
+Network-as-a-Service (NaaS) is zero upfront capital and adds about $330 per unit per year in NOI: roughly $1.5 million of asset value per 250 units at a 5.5 cap.
+
+Prefer to own the network? Managed Services runs about $594 per unit per year, roughly $2.7 million per 250 units, on about $1,000 per unit of build.
+
+One predictable line item either way. And we are publicly traded (Nasdaq: ELWT), so the accountability is on the record.
+
+Can I send a one-page model on one property?</div>
+          <div class="cta-line"><b>CTA:</b> Reply with a unit count and I will send the numbers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ancillary -->
+  <div class="subpanel" id="sub-ancillary">
+    <div class="persona-head">
+      <h2>Director of Ancillary Revenue</h2>
+      <span class="angle">Lead with: per-unit numbers, margin on connectivity</span>
+    </div>
+    <div class="grid two">
+      <div class="card vm">
+        <div class="card-head">
+          <div class="label"><div class="badge">📞</div> Voicemail</div>
+          <div class="meta">~25 sec</div>
+          <button class="copy-btn" onclick="copyCard(this,'vm-anc')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="script" id="vm-anc">Hi <span class="var">[Name]</span>, John Talifer, Elauwit Connection. Connectivity is your cleanest ancillary line. We source bandwidth at wholesale, you set the resident fee above it and keep the spread. That is about $330 to $594 per unit per year in NOI depending on model. Portfolio-wide, that compounds fast. Can I map it to your unit count? <span class="var">[phone]</span>.</div>
+        </div>
+      </div>
+      <div class="card em">
+        <div class="card-head">
+          <div class="label"><div class="badge">✉️</div> Email</div>
+          <div class="meta">86 words</div>
+          <button class="copy-btn" onclick="copyCard(this,'em-anc')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="subject"><span>Subject</span>$330 to $594 per unit, per year</div>
+          <div class="script" id="em-anc"><span class="var">[Name]</span>, connectivity is the ancillary line most portfolios underprice.
+
+Elauwit sources bandwidth at wholesale rates. You set the resident technology fee above cost and keep the difference.
+
+Net new NOI runs about $330 per unit per year with Network-as-a-Service (NaaS, zero capex) and about $594 per unit with owner-funded Managed Services.
+
+One standard across every community. One operator accountable for it. GoldOller books this today.
+
+Want me to run it against your door count?</div>
+          <div class="cta-line"><b>CTA:</b> Send me your total units and I will return the per-unit and portfolio numbers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ops -->
+  <div class="subpanel" id="sub-ops">
+    <div class="persona-head">
+      <h2>VP / Director of Operations · Asset Management</h2>
+      <span class="angle">Lead with: retention, support off staff, one accountable vendor</span>
+    </div>
+    <div class="grid two">
+      <div class="card vm">
+        <div class="card-head">
+          <div class="label"><div class="badge">📞</div> Voicemail</div>
+          <div class="meta">~27 sec</div>
+          <button class="copy-btn" onclick="copyCard(this,'vm-ops')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="script" id="vm-ops">Hi <span class="var">[Name]</span>, John Talifer at Elauwit Connection. When resident internet breaks, it lands on your team and your reviews. We take it off their plate. One accountable partner, design through support, and a human answers residents in under 30 seconds. Industry research puts resident turnover at close to $4,000 per move-out, so retention pays. Hanover and Thompson Thrift trust us with it. Fifteen minutes? <span class="var">[phone]</span>.</div>
+        </div>
+      </div>
+      <div class="card em">
+        <div class="card-head">
+          <div class="label"><div class="badge">✉️</div> Email</div>
+          <div class="meta">85 words</div>
+          <button class="copy-btn" onclick="copyCard(this,'em-ops')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="subject"><span>Subject</span>Your team should not run the WiFi help desk</div>
+          <div class="script" id="em-ops"><span class="var">[Name]</span>, connectivity complaints become your staff's problem and your community's reviews.
+
+Elauwit is one accountable partner from design and build through support. A human answers residents in under 30 seconds, so your team gets its day back.
+
+Reliable connectivity supports renewals. Replacing a resident costs roughly $4,000 per move-out, based on an annual industry report published by Zego (property management software).
+
+Hanover's operations team and Thompson Thrift already run this across communities.
+
+Worth 15 minutes to see how it maps to your portfolio?</div>
+          <div class="cta-line"><b>CTA:</b> Reply and I will send Hanover's one-page result.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PM/IT -->
+  <div class="subpanel" id="sub-pm">
+    <div class="persona-head">
+      <h2>Property / Regional Manager · IT Lead</h2>
+      <span class="angle">Lead with: support in under 30 seconds, one network for everything</span>
+    </div>
+    <div class="grid two">
+      <div class="card vm">
+        <div class="card-head">
+          <div class="label"><div class="badge">📞</div> Voicemail</div>
+          <div class="meta">~24 sec</div>
+          <button class="copy-btn" onclick="copyCard(this,'vm-pm')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="script" id="vm-pm">Hi <span class="var">[Name]</span>, John Talifer with Elauwit Connection. One managed network for residents, staff, and smart-building systems, all on us. A real person answers support in under 30 seconds, so your office stops fielding WiFi tickets. We design, build, and support the whole thing. Can I show you how it runs? <span class="var">[phone]</span>.</div>
+        </div>
+      </div>
+      <div class="card em">
+        <div class="card-head">
+          <div class="label"><div class="badge">✉️</div> Email</div>
+          <div class="meta">80 words</div>
+          <button class="copy-btn" onclick="copyCard(this,'em-pm')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="subject"><span>Subject</span>One network, humans answer in 30 seconds</div>
+          <div class="script" id="em-pm"><span class="var">[Name]</span>, you should not be triaging resident WiFi.
+
+Elauwit runs one managed network covering residents, staff operations, and smart-building systems like access control and cameras.
+
+We design, build, and support all of it. A real person answers support in under 30 seconds.
+
+Your team stops chasing a vendor and gets time back.
+
+Can I walk you through how it runs at a community your size?</div>
+          <div class="cta-line"><b>CTA:</b> Reply "show me" and I will set 15 minutes.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ ANGLES ============ -->
+<div class="panel" id="panel-angles">
+
+  <div class="subtabs">
+    <button class="subtab active" data-sub="cheap">The Cost of Cheap</button>
+    <button class="subtab" data-sub="newcon">New Construction</button>
+    <button class="subtab" data-sub="conversion">Conversion / Retrofit</button>
+  </div>
+
+  <!-- Cost of Cheap -->
+  <div class="subpanel active" id="sub-cheap">
+    <div class="persona-head">
+      <h2>The Cost of Cheap</h2>
+      <span class="angle">Works for: CEO · CFO · Ops · Mid-sequence touch</span>
+    </div>
+    <div class="grid two">
+      <div class="card vm">
+        <div class="card-head">
+          <div class="label"><div class="badge">📞</div> Voicemail</div>
+          <div class="meta">~28 sec</div>
+          <button class="copy-btn" onclick="copyCard(this,'vm-cheap')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="script" id="vm-cheap">Hi <span class="var">[Name]</span>, John Talifer, Elauwit Connection. Quick thought: the cheapest connectivity bid is usually the most expensive decision on your P&amp;L. A community network is a 5 to 10 year promise, and providers that win on price have been getting sold or exiting mid-contract. GigaMonster and DISH Fiber both did. We are publicly traded, so our books are on the record. Worth comparing? <span class="var">[phone]</span>.</div>
+        </div>
+      </div>
+      <div class="card em">
+        <div class="card-head">
+          <div class="label"><div class="badge">✉️</div> Email</div>
+          <div class="meta">96 words</div>
+          <button class="copy-btn" onclick="copyCard(this,'em-cheap')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="subject"><span>Subject</span>The cheapest bid, the most expensive decision</div>
+          <div class="script" id="em-cheap"><span class="var">[Name]</span>, connectivity looks like a purchase but behaves like a 5 to 10 year partnership.
+
+The lowest bid usually wins by stripping out what funds support, spare hardware, and refreshes. Then the provider gets sold or exits mid-contract.
+
+GigaMonster filed Chapter 11 in 2023 and its assets went to auction. DISH sold DISH Fiber in 2025, and 25,000+ units woke up with a provider they never chose.
+
+Elauwit is one of the only publicly traded connectivity MSPs in this space (Nasdaq: ELWT). Our accountability is on the record.
+
+Want the 10-question checklist to hold every bidder to the same standard?</div>
+          <div class="cta-line"><b>CTA:</b> Reply "checklist" and I will send it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Construction -->
+  <div class="subpanel" id="sub-newcon">
+    <div class="persona-head">
+      <h2>New Construction</h2>
+      <span class="angle">Works for: Development leads · Owners with active pipelines</span>
+    </div>
+    <div class="grid two">
+      <div class="card vm">
+        <div class="card-head">
+          <div class="label"><div class="badge">📞</div> Voicemail</div>
+          <div class="meta">~24 sec</div>
+          <button class="copy-btn" onclick="copyCard(this,'vm-newcon')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="script" id="vm-newcon">Hi <span class="var">[Name]</span>, John Talifer at Elauwit Connection. For your <span class="var">[project name]</span> delivery, we get connectivity ready day one without adding anything to your GC's plate. One accountable partner, activation aligned to your certificate-of-occupancy date. Thompson Thrift runs this across 15-plus new builds. Can I send a one-page scope? <span class="var">[phone]</span>.</div>
+        </div>
+      </div>
+      <div class="card em">
+        <div class="card-head">
+          <div class="label"><div class="badge">✉️</div> Email</div>
+          <div class="meta">78 words</div>
+          <button class="copy-btn" onclick="copyCard(this,'em-newcon')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="subject"><span>Subject</span>Connectivity live at CO, not after</div>
+          <div class="script" id="em-newcon"><span class="var">[Name]</span>, residents judge a new community in week one. Internet that is live at move-in is table stakes.
+
+Elauwit designs, builds, and supports the network alongside your construction schedule. One accountable partner, activation timed to your certificate of occupancy, nothing added to your GC's plate.
+
+Thompson Thrift runs this model across 15+ new communities.
+
+Can I send a one-page scope for <span class="var">[project name]</span>?</div>
+          <div class="cta-line"><b>CTA:</b> Send the address and unit count and I will start a soft quote.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conversion -->
+  <div class="subpanel" id="sub-conversion">
+    <div class="persona-head">
+      <h2>Conversion / Retrofit</h2>
+      <span class="angle">Works for: Owners of existing assets · Value-add plays</span>
+    </div>
+    <div class="grid two">
+      <div class="card vm">
+        <div class="card-head">
+          <div class="label"><div class="badge">📞</div> Voicemail</div>
+          <div class="meta">~26 sec</div>
+          <button class="copy-btn" onclick="copyCard(this,'vm-conv')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="script" id="vm-conv">Hi <span class="var">[Name]</span>, John Talifer, Elauwit Connection. Your existing communities can generate new NOI without a big construction project. With Network-as-a-Service, we fund and build the network: zero upfront cost to you, about $330 per unit a year in new NOI. GoldOller went live at a 450-unit community 120 days after kickoff. Want a number for one of yours? <span class="var">[phone]</span>.</div>
+        </div>
+      </div>
+      <div class="card em">
+        <div class="card-head">
+          <div class="label"><div class="badge">✉️</div> Email</div>
+          <div class="meta">82 words</div>
+          <button class="copy-btn" onclick="copyCard(this,'em-conv')">Copy</button>
+        </div>
+        <div class="card-body">
+          <div class="subject"><span>Subject</span>Day-one connectivity, zero upfront capital</div>
+          <div class="script" id="em-conv"><span class="var">[Name]</span>, your existing assets can pick up new NOI without a capital project.
+
+With Network-as-a-Service (NaaS), Elauwit funds and builds the network. Zero upfront cost, about $330 per unit per year in new NOI, and we handle design, build, and support end to end.
+
+Builds typically run 3 to 6 months. GoldOller went live at a 450-unit community 120 days after kickoff.
+
+Want a scope for <span class="var">[community name]</span>?</div>
+          <div class="cta-line"><b>CTA:</b> Send the address and unit count and I will start a soft quote.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ OBJECTIONS ============ -->
+<div class="panel" id="panel-objections">
+  <div class="persona-head">
+    <h2>Objection Handling</h2>
+    <span class="angle">One-liners for live calls and reply emails</span>
+  </div>
+
+  <div class="obj-card">
+    <div class="they-say">"We already have a preferred managed WiFi provider."</div>
+    <div class="you-say">Totally fair. Most owners we work with did too, until they compared what the incumbent actually funds. Can I send a 10-question checklist to hold both to the same standard? No meeting required.</div>
+  </div>
+
+  <div class="obj-card">
+    <div class="they-say">"We are not looking to switch."</div>
+    <div class="you-say">Not asking you to. I am asking for 15 minutes to model what your connectivity could add to NOI. If the number is not worth it, we both move on.</div>
+  </div>
+
+  <div class="obj-card">
+    <div class="they-say">"Just send me information."</div>
+    <div class="you-say">Happy to. So I send the right one page: are you more focused on zero-capex NOI or owning the network asset? That decides which model I run.</div>
+  </div>
+
+  <div class="obj-card">
+    <div class="they-say">"Internet is not our priority right now."</div>
+    <div class="you-say">Understood. Quick frame: industry research puts resident turnover at close to $4,000 per move-out, so WiFi complaints are a retention cost, not an IT line. Worth 15 minutes when timing is better?</div>
+  </div>
+
+  <div class="obj-card">
+    <div class="they-say">"How is this different from the cable company?"</div>
+    <div class="you-say">Cable owns the wiring and locks you in. With Elauwit you or we own the network, you control the resident experience, and a human answers support in under 30 seconds.</div>
+  </div>
+
+  <div class="obj-card">
+    <div class="they-say">"Remove me from your list."</div>
+    <div class="you-say">Done, and I appreciate you telling me directly. If connectivity NOI ever gets on your agenda, I am one email away. (Then suppress the contact in HubSpot.)</div>
+  </div>
+</div>
+
+<!-- ============ NUMBERS & GUARDRAILS ============ -->
+<div class="panel" id="panel-numbers">
+
+  <div class="note">These are the approved numbers behind every script. If a prospect pushes on the math, this is the answer key. Every figure ties to the canonical NOI model: monthly NOI = (fee x units x occupancy) - (rate x ALL units). Defaults: $70 resident fee, 95% occupancy, 5.5 cap.</div>
+
+  <h3 class="section">The Numbers</h3>
+  <div class="num-grid">
+    <div class="num-card">
+      <div class="big">$330<em>/unit/yr</em></div>
+      <div class="sub">NaaS new NOI. Zero capex. $39/unit rate, 120-month term. 250 units ≈ $82,500/yr.</div>
+    </div>
+    <div class="num-card">
+      <div class="big">$594<em>/unit/yr</em></div>
+      <div class="sub">Managed Services new NOI. $17/unit rate, 60-month term, ~$1,000/unit build. 250 units ≈ $148,500/yr.</div>
+    </div>
+    <div class="num-card alt">
+      <div class="big">$1.5M <em>· $2.7M</em></div>
+      <div class="sub">Asset value per 250 units at a 5.5 cap: NaaS $1.5M, Managed Services $2.7M. Never quote a blended "$2M per 250 units."</div>
+    </div>
+    <div class="num-card alt">
+      <div class="big">&lt;30 <em>sec</em></div>
+      <div class="sub">A human answers resident support. Say what we do, not what we don't (no "no phone trees" claims).</div>
+    </div>
+    <div class="num-card">
+      <div class="big">37,000+ <em>units</em></div>
+      <div class="sub">Across 25+ states. Nasdaq: ELWT since November 2025.</div>
+    </div>
+    <div class="num-card alt">
+      <div class="big">~$4,000</div>
+      <div class="sub">Cost of replacing a resident per move-out. Source: Zego's annual property management industry report. Always attribute; industry benchmark, not an Elauwit result.</div>
+    </div>
+  </div>
+
+  <h3 class="section">Approved Social Proof</h3>
+  <div class="proof-grid">
+    <div class="proof">
+      <div class="name">GoldOller</div>
+      <div class="detail">450-unit Woodbridge Apartments, Fort Wayne IN. Live 120 days after kickoff. Published case study.</div>
+      <span class="tag ok">Approved for outreach</span>
+    </div>
+    <div class="proof">
+      <div class="name">Hanover Company</div>
+      <div class="detail">Preston Hollow case study. Named quotes from Director of Operations and Manager of IT.</div>
+      <span class="tag ok">Approved for outreach</span>
+    </div>
+    <div class="proof">
+      <div class="name">Thompson Thrift</div>
+      <div class="detail">4,500+ units across 15+ communities. VP Resident Experience quoted on elauwit.com.</div>
+      <span class="tag ok">Approved for outreach</span>
+    </div>
+    <div class="proof">
+      <div class="name">Campus Advantage</div>
+      <div class="detail">The Spoke, Davis CA. COO quoted. Student Housing Business Innovator Award.</div>
+      <span class="tag ok">Approved for outreach</span>
+    </div>
+  </div>
+
+  <h3 class="section">Copy Rules (bake into every template)</h3>
+  <div class="rule-list">
+    <div class="rule"><div class="dot"></div><div><b>Spell out "Network-as-a-Service (NaaS)"</b> on first use in every email. Acronym only after that.</div></div>
+    <div class="rule"><div class="dot"></div><div><b>Residents, never tenants.</b> Communities, never buildings. MSP, never ISP.</div></div>
+    <div class="rule"><div class="dot"></div><div><b>"Design, build, support"</b> is the phrase. Not "design, build, operate."</div></div>
+    <div class="rule"><div class="dot"></div><div><b>"One of the only publicly traded"</b> connectivity MSPs. Always softened in anything external.</div></div>
+    <div class="rule stop"><div class="dot"></div><div><b>Seamless roaming = Managed Services only.</b> Never claim it for NaaS. Safe for both: property-wide coverage, QR onboarding.</div></div>
+    <div class="rule stop"><div class="dot"></div><div><b>"20+ years" and "exclusively residential"</b> never appear in the same sentence.</div></div>
+    <div class="rule stop"><div class="dot"></div><div><b>No negative support claims.</b> Say "a human answers in under 30 seconds." Skip "no phone trees / no chatbots."</div></div>
+    <div class="rule stop"><div class="dot"></div><div><b>No em dashes.</b> Hyphens and colons only. Numbers beat adjectives everywhere.</div></div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+  // Top-level tabs
+  document.querySelectorAll('.tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+      tab.classList.add('active');
+      document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+  // Sub tabs (scoped to their panel)
+  document.querySelectorAll('.panel').forEach(function(panel) {
+    panel.querySelectorAll('.subtab').forEach(function(st) {
+      st.addEventListener('click', function() {
+        panel.querySelectorAll('.subtab').forEach(function(t){ t.classList.remove('active'); });
+        panel.querySelectorAll('.subpanel').forEach(function(p){ p.classList.remove('active'); });
+        st.classList.add('active');
+        panel.querySelector('#sub-' + st.dataset.sub).classList.add('active');
+      });
+    });
+  });
+  // Copy buttons
+  function copyCard(btn, id) {
+    var el = document.getElementById(id);
+    var text = el.innerText;
+    var card = btn.closest('.card');
+    var subj = card.querySelector('.subject');
+    if (subj) { text = subj.innerText.replace(/^Subject\s*/i, 'Subject: ') + '\n\n' + text; }
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
+    });
+  }
+</script>
+
+</body>
+</html>
